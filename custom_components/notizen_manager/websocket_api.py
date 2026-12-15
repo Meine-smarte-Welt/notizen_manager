@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 0a28604dcccf46a8352bec64c95fe9ae08ed3d32941d9730e44e750b61d13492
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): d59d54c525eff95d66bf99098228c7d2931dd41253fa1b310f056277b2e3bcd8
 """WebSocket-Schnittstelle für die Karte.
 
 * ``notizen_manager/subscribe``    Stand + laufende Aktualisierungen (alle Benutzer, lesend)
@@ -48,6 +48,8 @@ ACTIONS = (
     "note_labels",
     "note_create",
     "note_trash",
+    "note_restore",
+    "note_delete",
     "label_create",
     "label_rename",
     "label_delete",
@@ -124,6 +126,21 @@ def build_payload(hass: HomeAssistant, entry, user) -> dict[str, Any]:
                 "todo_entity": todo_entities.get(note.uid),
             }
             for note in data.values()
+        ],
+        "trash": [
+            {
+                "note": note.uid,
+                "kind": note.kind,
+                "title": note.title,
+                "text": note.text,
+                "items": [
+                    {"item": i.uid, "text": i.text, "checked": i.checked} for i in note.items
+                ],
+                "labels": [lid for lid in note.labels if lid in coordinator.labels],
+                "color": note.color,
+                "trashed": note.trashed,
+            }
+            for note in coordinator.trash.values()
         ],
         "events": list(coordinator.events),
     }
@@ -287,6 +304,18 @@ async def _run(entry, action: str, msg: dict[str, Any]) -> Any:
         _need(msg, "note")
         await write(client.trash_note, note)
         coordinator.log_event("card_note_trash", list=title)
+        return None
+    if action == "note_restore":
+        _need(msg, "note")
+        name = coordinator.trash[note].title if note in coordinator.trash else ""
+        await write(client.restore_note, note)
+        coordinator.log_event("card_note_restore", list=name)
+        return None
+    if action == "note_delete":
+        _need(msg, "note")
+        name = coordinator.trash[note].title if note in coordinator.trash else ""
+        await write(client.delete_note, note)
+        coordinator.log_event("card_note_delete", list=name)
         return None
     if action in ("label_create", "label_rename"):
         _need(msg, "text")

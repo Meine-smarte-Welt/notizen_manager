@@ -24,17 +24,17 @@ Brengt je **Google Keep**-notities naar Home Assistant: lijsten als **takenlijst
 
 ## Functies
 
-- **Eigen kaart** met Notities, Lijsten, Labels en Instellingen: afvinken met een tik, titels, teksten en items bewerken, labels toewijzen, labels aanmaken/hernoemen/verwijderen, kleur, vastmaken, archiveren, notities en lijsten aanmaken, naar prullenbak. Zoeken, sorteren, labelfilter, statuschips.
+- **Eigen kaart** met Notities, Lijsten, Labels, Prullenbak en Instellingen: afvinken met een tik, titels, teksten en items bewerken, labels toewijzen, labels aanmaken/hernoemen/verwijderen, kleur, vastmaken, archiveren, notities en lijsten aanmaken, naar prullenbak, terugzetten of definitief verwijderen uit de prullenbak. Zoeken, sorteren, labelfilter, statuschips.
 - Elke gekozen lijst wordt een **taken-entiteit** met attribuut `labels`.
 - Wijzigingen uit Home Assistant gaan direct naar Google; wijzigingen uit de app worden opgevraagd (standaard 5 minuten, 1–60) of met `notizen_manager.sync_now`.
 - Koppeling met bestaande takenlijsten, lijst aanmaken, gebeurtenissen `notizen_manager_item_added` / `notizen_manager_item_completed`, sensoren, diagnose, meerdere accounts.
-- **Bevestigd:** aanmelden met OAuth-token en synchronisatie van lijsten. **Al het andere is experimenteel** en oranje gemarkeerd in de kaart, zie [EXPERIMENTELL.md](EXPERIMENTELL.md) (Duits). Ga met de muis over “Experimenteel” (of tik) en geef ✓ of ✕.
+- **Bevestigd:** aanmelden met OAuth-token, synchronisatie van lijsten, versiemelding en afvinken voor niet-beheerders. **Al het andere is experimenteel** en oranje gemarkeerd in de kaart, zie [EXPERIMENTELL.md](EXPERIMENTELL.md) (Duits). Ga met de muis over “Experimenteel” (of tik) en geef ✓ of ✕.
 
 <img src="docs/images/karte-listen.webp" alt="Kaart, categorie lijsten met selectievakjes (testgegevens)" width="420">
 
 ## Installatie en instellen
 
-Home Assistant 2025.6+. HACS → aangepaste repository `https://github.com/Meine-smarte-Welt/notizen_manager` (type Integratie), of kopieer `custom_components/notizen_manager` handmatig. Herstart, daarna Instellingen → Apparaten & diensten → Integratie toevoegen → **Notizen Manager**. De kaart wordt automatisch als resource toegevoegd (YAML-dashboards: `/notizen_manager_files/notizen-manager-card.js?v=1.0.0` als module toevoegen).
+Home Assistant 2025.6+. HACS → aangepaste repository `https://github.com/Meine-smarte-Welt/notizen_manager` (type Integratie), of kopieer `custom_components/notizen_manager` handmatig. Herstart, daarna Instellingen → Apparaten & diensten → Integratie toevoegen → **Notizen Manager**. De kaart wordt automatisch als resource toegevoegd (YAML-dashboards: `/notizen_manager_files/notizen-manager-card.js?v=1.1.0` als module toevoegen).
 
 **Token:** open een privévenster, ga naar `https://accounts.google.com/EmbeddedSetup`, meld je aan en klik op **Ik ga akkoord** (de pagina kan blijven laden). Druk op **F12** → Toepassing/Opslag → Cookies → `https://accounts.google.com`, kopieer de waarde van **`oauth_token`** (begint met `oauth2_4/`) en plak die binnen enkele minuten. Een master-token (`aas_et/…`) kan direct worden ingevoerd. Het geeft volledige toegang tot je Google-account en wordt alleen in Home Assistant opgeslagen.
 
@@ -45,7 +45,7 @@ type: custom:notizen-manager-card
 default_tab: lists
 ```
 
-Opties: `entry_id`, `title`, `show_title`, `show_icon`, `show_notes`, `show_lists`, `show_labels`, `show_settings`, `default_tab`, `show_stats`, `show_search`, `show_filter_bar`, `default_sort` (`edited`, `title`, `open`), `show_preview`, `show_checked`, `show_archived`, `max_rows`, `zoom`, `read_only`, kleuren `color_*` (zie Duitse README).
+Opties: `entry_id`, `title`, `show_title`, `show_icon`, `show_notes`, `show_lists`, `show_labels`, `show_trash`, `show_settings`, `default_tab`, `show_stats`, `show_search`, `show_filter_bar`, `default_sort` (`edited`, `title`, `open`), `show_preview`, `show_checked`, `show_archived`, `max_rows`, `zoom`, `read_only`, kleuren `color_*` (zie Duitse README).
 
 Alleen beheerders kunnen wijzigen. Met de optie “Afvinken in de kaart ook voor niet-beheerders” kan iedereen afvinken.
 
@@ -55,7 +55,7 @@ Verbindingen gaan naar Google en naar `api.github.com` (versiecontrole elke 12 u
 
 ## Bekende beperkingen
 
-Geen officiële API · wijzigingen uit de app komen bij de volgende opvraging · kaart, bewerken en labels alleen getest met een gesimuleerde API en testgegevens in de browser · afbeeldingen, herinneringen, medewerkers en subitems worden niet bewerkt · ✕-feedback verbergt de badge niet · Nederlandse teksten niet door moedertaalsprekers gecontroleerd.
+Geen officiële API · wijzigingen uit de app komen bij de volgende opvraging · kaart, bewerken, labels en prullenbak alleen getest met een gesimuleerde API en testgegevens in de browser · afbeeldingen, herinneringen, medewerkers en subitems worden niet bewerkt · ✕-feedback verbergt de badge niet · Nederlandse teksten niet door moedertaalsprekers gecontroleerd.
 
 ## Meine smarte Welt
 
@@ -65,7 +65,8 @@ Geen officiële API · wijzigingen uit de app komen bij de volgende opvraging ·
 
 | Versie | Wijzigingen |
 |---|---|
-| **1.0.0** | Notizen Manager: nieuw domein, eigen kaart, bewerken en afvinken in de kaart, labels uit Google Keep, updatemelding, Nederlands |
+| **1.1.0** | Categorie prullenbak (bekijken, terugzetten, definitief verwijderen), nieuw groen logo, versiemelding en afvinken voor niet-beheerders bevestigd |
+| 1.0.0 | Notizen Manager: nieuw domein, eigen kaart, bewerken en afvinken in de kaart, labels uit Google Keep, updatemelding, Nederlands |
 
 Controlesommen: zie de [Duitse README](README.md#datei-integrität).
 

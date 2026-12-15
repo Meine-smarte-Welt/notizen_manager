@@ -20,7 +20,7 @@ Bringt deine **Google Notizen** (Google Keep) nach Home Assistant: Listen als **
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&amp;repository=notizen_manager&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
 </p>
 
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange)
 
 > ⚠️ **Wichtig vorab:** Google bietet für private Konten **keine offizielle Schnittstelle** zu Google Notizen. Diese Integration nutzt die inoffizielle Schnittstelle der Android-App über die Bibliothek [gkeepapi](https://github.com/kiwiz/gkeepapi). Das funktioniert seit Jahren, Google kann es aber jederzeit ändern.
@@ -31,30 +31,30 @@ Bringt deine **Google Notizen** (Google Keep) nach Home Assistant: Listen als **
 
 ## Funktionsumfang
 
-- **Eigene Karte** mit den Kategorien Notizen, Listen, Tags und Einstellungen.
+- **Eigene Karte** mit den Kategorien Notizen, Listen, Tags, Papierkorb und Einstellungen.
   - **Abhaken** per Fingertipp direkt in der Liste, erledigte Einträge ein- und ausblendbar.
   - **Bearbeiten:** Titel und Text von Notizen, Einträge hinzufügen, umbenennen und löschen.
   - **Tags (Labels) aus Google Notizen:** als Filter, je Notiz zuweisen und entfernen, Tags anlegen, umbenennen und löschen.
   - Farbe, Anheften und Archivieren wie in Google Notizen, Notiz oder Liste neu anlegen, Notiz in den Papierkorb.
+  - **Papierkorb:** gelöschte Notizen und Listen ansehen, wiederherstellen oder endgültig löschen.
   - Suche, Sortierung, Status-Chips (Notizen, Listen, offene Einträge, angeheftet, archiviert).
 - Jede ausgewählte Liste wird eine **Todo-Entität** (`todo.einkauf` …) mit Attribut `labels`. Funktioniert mit der normalen Todo-Karte, Assist und den `todo.*`-Aktionen.
 - **Home Assistant → Google Notizen:** Änderungen gehen sofort zu Google. **Google Notizen → Home Assistant:** im eingestellten Abstand (Standard 5 Minuten, 1–60) oder sofort mit `notizen_manager.sync_now`.
 - **Kopplung mit vorhandenen Todo-Listen** (z. B. der HA-Einkaufsliste), Liste anlegen, Ereignisse, Sensoren, anonymisierte Diagnose, mehrere Konten.
 
-**Geprüft** (von mir bestätigt am 15.12.2026 mit „Google Notizen Sync“ 1.0.0): Anmeldung mit OAuth-Token und Abgleich der Listen als Todo-Listen. **Alles andere ist experimentell** und in der Karte orange gekennzeichnet, siehe [EXPERIMENTELL.md](EXPERIMENTELL.md). Funktioniert etwas bei dir? Fahr in der Karte über „Experimentell“ (am Handy antippen) und gib mit ✓ oder ✕ Rückmeldung.
+**Geprüft:** Anmeldung mit OAuth-Token und Abgleich der Listen als Todo-Listen (bestätigt am 15.12.2026), Hinweis auf neue Version und Abhaken für Nicht-Administratoren (Rückmeldung „funktioniert“ zu 1.0.0). **Alles andere ist experimentell** und in der Karte orange gekennzeichnet, siehe [EXPERIMENTELL.md](EXPERIMENTELL.md). Funktioniert etwas bei dir? Fahr in der Karte über „Experimentell“ (am Handy antippen) und gib mit ✓ oder ✕ Rückmeldung.
 
-## Neu in 1.0.0
+## Neu in 1.1.0
 
-- Umbenannt von „Google Notizen Sync“ in **Notizen Manager** (Domain `notizen_manager`).
-- Eigene Karte zum Ansehen, Bearbeiten und Abhaken.
-- Notizen ohne Kontrollkästchen werden jetzt gelesen (in der Karte).
-- Tags (Labels) aus Google Notizen: Karte, Attribut `labels` an den Todo-Entitäten, Attribut am Sensor.
-- Option „Abhaken in der Karte auch für Nicht-Administratoren“.
-- Hinweis auf neue Versionen (GitHub, alle 12 Stunden), niederländische Übersetzung.
+- **Kategorie Papierkorb** in der Karte: gelöschte Notizen und Listen ansehen, wiederherstellen oder endgültig löschen (zwei Klicks). Experimentell.
+- **Neues Logo** im grünen Stil von „Meine smarte Welt“.
+- Hinweis auf neue Version und Abhaken für Nicht-Administratoren sind jetzt **geprüft**, die Experimentell-Kennzeichnung entfällt.
+
+Was 1.0.0 gebracht hat, steht in der [Versionshistorie](#versionshistorie).
 
 ## Bilder
 
-Screenshots zeigen 1.0.0 mit **Testdaten** im Browser (ohne Home-Assistant-Symbole, in Home Assistant erscheinen dort die Icons).
+Screenshots zeigen 1.1.0 mit **Testdaten** im Browser (ohne Home-Assistant-Symbole, in Home Assistant erscheinen dort die Icons).
 
 <img src="docs/images/karte-listen.webp" alt="Karte, Kategorie Listen mit Kontrollkästchen" width="420"> <img src="docs/images/karte-popup.webp" alt="Bearbeiten einer Liste im Fenster" width="420">
 
@@ -121,14 +121,14 @@ default_tab: lists
 show_archived: false
 ```
 
-Aufbau: Kopf (Logo, Name, Version, Update-Hinweis) · Status-Chips · Reiter **Notizen**, **Listen**, **Tags**, **Einstellungen** · Suche, Sortierung und Tag-Filter. Ein Tipp auf eine Notiz oder einen Listentitel öffnet das Fenster mit den Bereichen Inhalt, Einträge, Tags, Darstellung, Informationen und Entfernen. Einträge speichern beim Verlassen des Feldes oder mit Enter; Titel und Text mit „Speichern“. Löschen und Papierkorb brauchen einen zweiten Klick.
+Aufbau: Kopf (Logo, Name, Version, Update-Hinweis) · Status-Chips · Reiter **Notizen**, **Listen**, **Tags**, **Papierkorb**, **Einstellungen** · Suche, Sortierung und Tag-Filter. Ein Tipp auf eine Notiz oder einen Listentitel öffnet das Fenster mit den Bereichen Inhalt, Einträge, Tags, Darstellung, Informationen und Entfernen. Einträge speichern beim Verlassen des Feldes oder mit Enter; Titel und Text mit „Speichern“. Löschen, Papierkorb und endgültiges Löschen brauchen einen zweiten Klick. Im Reiter Papierkorb holst du Notizen mit „Wiederherstellen“ zurück; Google Notizen leert den Papierkorb nach 7 Tagen von selbst.
 
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `entry_id` | erstes Konto | Bei mehreren Google-Konten |
 | `title`, `show_title`, `show_icon` | `Notizen Manager`, an, an | Kopfzeile (leerer Titel = keine Überschrift) |
-| `show_notes`, `show_lists`, `show_labels`, `show_settings` | an | Kategorien einzeln ein/aus (eine bleibt immer sichtbar) |
-| `default_tab` | `notes` | Start-Kategorie (`notes`, `lists`, `labels`, `settings`) |
+| `show_notes`, `show_lists`, `show_labels`, `show_trash`, `show_settings` | an | Kategorien einzeln ein/aus (eine bleibt immer sichtbar) |
+| `default_tab` | `notes` | Start-Kategorie (`notes`, `lists`, `labels`, `trash`, `settings`) |
 | `show_stats`, `show_search`, `show_filter_bar` | an | Status-Chips, Suche, Tag-Filter |
 | `default_sort` | `edited` | `edited`, `title`, `open` |
 | `show_preview`, `show_checked`, `show_archived` | an, an, aus | Textvorschau, erledigte Einträge einblendbar, Archiv immer zeigen |
@@ -146,7 +146,7 @@ Alle Farben sind je Karte einstellbar (Editor → „Farben“), leer = Theme. E
 | `color_success`, `color_warning`, `color_error`, `color_info` | Statusfarben |
 | `color_row_icon` | Alle Zeilensymbole (überschreibt die Kategorie-Farben) |
 | `color_live_banner` | Reserviert für Hinweise |
-| `color_icon_notes`, `color_icon_lists`, `color_icon_labels`, `color_icon_settings` | Symbolfarbe je Kategorie |
+| `color_icon_notes`, `color_icon_lists`, `color_icon_labels`, `color_icon_trash`, `color_icon_settings` | Symbolfarbe je Kategorie |
 
 Die Farben aus Google Notizen erscheinen als farbiger Streifen links an Notiz bzw. Liste.
 
@@ -194,7 +194,7 @@ Die Integration fragt beim Start und alle 12 Stunden `api.github.com` nach dem n
 
 - **Keine offizielle Schnittstelle:** Google kann sie jederzeit ändern oder sperren.
 - **Nicht sofort aus der App:** Änderungen aus der App kommen mit der nächsten Abfrage.
-- **Ungeprüft:** Karte, Bearbeiten, Tags, Farbe, Anheften, Archivieren, Papierkorb und alles in [EXPERIMENTELL.md](EXPERIMENTELL.md) wurde nur gegen eine simulierte Schnittstelle und im Browser mit Testdaten geprüft, nicht mit einem echten Google-Konto.
+- **Ungeprüft:** Karte, Bearbeiten, Tags, Farbe, Anheften, Archivieren, Papierkorb (Kategorie, Wiederherstellen, endgültig Löschen) und alles in [EXPERIMENTELL.md](EXPERIMENTELL.md) wurde nur gegen eine simulierte Schnittstelle und im Browser mit Testdaten geprüft, nicht mit einem echten Google-Konto.
 - Bilder, Zeichnungen, Erinnerungen, Mitbearbeiter und Untereinträge (eingerückt) werden nicht bearbeitet; Untereinträge erscheinen flach.
 - „In Google Notizen öffnen“ springt nur in der Web-App direkt zur Notiz.
 - Rückmeldung mit ✕ blendet das Badge nicht aus, weil die Feedback-Seite das Absenden nicht an die Karte meldet. Nach ✓ verschwindet es (je Benutzer und Version).
@@ -204,7 +204,7 @@ Die Integration fragt beim Start und alle 12 Stunden `api.github.com` nach dem n
 ## Fehlerbehebung
 
 - *„Google hat das Token abgelehnt“* → neuen OAuth-Token holen (nur wenige Minuten und einmal gültig).
-- *Karte nicht gefunden* → Browser neu laden (Strg+F5); im YAML-Modus Ressource `/notizen_manager_files/notizen-manager-card.js?v=1.0.0` (Modul) eintragen.
+- *Karte nicht gefunden* → Browser neu laden (Strg+F5); im YAML-Modus Ressource `/notizen_manager_files/notizen-manager-card.js?v=1.1.0` (Modul) eintragen.
 - *Knöpfe fehlen in der Karte* → Du bist kein Administrator oder `read_only` ist an.
 - Debug-Protokoll:
 
@@ -225,7 +225,8 @@ Folgen unterstützt meine Arbeit. Alle Funktionen bleiben ohne Abo, Folgen oder 
 
 | Version | Änderungen |
 |---|---|
-| **1.0.0** | Notizen Manager: neue Domain `notizen_manager`, eigene Karte (Notizen, Listen, Tags, Einstellungen), Bearbeiten und Abhaken in der Karte, Tags aus Google Notizen, Update-Hinweis, Niederländisch |
+| **1.1.0** | Kategorie Papierkorb (ansehen, wiederherstellen, endgültig löschen), neues grünes Logo, Versionshinweis und Abhaken für Nicht-Administratoren geprüft |
+| 1.0.0 | Notizen Manager: neue Domain `notizen_manager`, eigene Karte (Notizen, Listen, Tags, Einstellungen), Bearbeiten und Abhaken in der Karte, Tags aus Google Notizen, Update-Hinweis, Niederländisch |
 | 1.0.0 (Google Notizen Sync) | Vorgänger: Listen als Todo-Listen in beide Richtungen, Kopplung, Liste anlegen, Ereignisse, Sensoren, Diagnose |
 
 ## Datei-Integrität
@@ -235,7 +236,7 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in Zeile 1 die SHA256-Prüfsumme ih
 | Datei | SHA256 |
 |---|---|
 | `custom_components/notizen_manager/icons.json` | `453bf0caade4543f20c85d8f704632694b469167f58ead259f6609cfbe10c492` |
-| `custom_components/notizen_manager/manifest.json` | `9550af579453e2ae22fc4d04c4b934227d4a59e8a1a37ec3c1bc2af0b1080c9b` |
+| `custom_components/notizen_manager/manifest.json` | `2adedfd66445b18ce42375373a6b2dcbe3c8c000c469c2ed643b3145059ebaf5` |
 | `custom_components/notizen_manager/strings.json` | `9c475d7bb9f478b1a8480ac7e3ce760390a5536370ecaf1a24dc8b095e02262a` |
 | `custom_components/notizen_manager/translations/de.json` | `9c475d7bb9f478b1a8480ac7e3ce760390a5536370ecaf1a24dc8b095e02262a` |
 | `custom_components/notizen_manager/translations/en.json` | `0663fa9cc4746f1bd571c51806224d957886db2609f04a58ffdfe6c85614ff20` |

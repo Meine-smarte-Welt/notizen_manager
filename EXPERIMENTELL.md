@@ -1,6 +1,6 @@
 # Experimentelle Funktionen – Notizen Manager
 
-Stand: 15.12.2026 · Version: 1.0.0 (Nachfolger von „Google Notizen Sync“ 1.0.0)
+Stand: 15.12.2026 · Version: 1.1.0
 
 Diese Funktionen sind **noch nicht bestätigt**. Sie sind aktiv und in der Karte mit dem Badge „Experimentell“ gekennzeichnet (Einstellungen → Experimentelle Funktionen listet alle).
 Funktioniert eine davon bei dir (oder nicht)? Fahr in der Karte über „Experimentell“ (am Handy antippen) und wähle ✓ oder ✕, öffne ein Issue: https://github.com/Meine-smarte-Welt/notizen_manager/issues oder schreib an https://feedback.meinesmartewelt.de/
@@ -10,13 +10,13 @@ Funktioniert eine davon bei dir (oder nicht)? Fahr in der Karte über „Experim
 | Funktion | Schlüssel | Seit | Warum experimentell | Was zu prüfen ist | Community-Rückmeldungen | Status |
 |---|---|---|---|---|---|---|
 | Eigene Karte | `card` | 1.0.0 | neu, nur im Browser mit Testdaten geprüft | 1. Karte hinzufügen, alle vier Reiter öffnen. 2. Hell und dunkel, am Handy (360 px) ohne seitliches Scrollen. 3. Editor: Kategorien ein/aus, Start-Reiter, Farben. | – | offen |
-| Hinweis auf neue Version | `update_check` | 1.0.0 | Repository noch ohne Release | Nach dem ersten Release: Einstellungen → App-Version zeigt „Aktuell“; „Jetzt prüfen“ setzt „Zuletzt geprüft“ | – | offen |
 | Einträge in der Karte abhaken | `item_check` | 1.0.0 | neu, nur simuliert | 1. Reiter Listen, Eintrag antippen. 2. In der Google-Notizen-App ist er abgehakt. 3. „erledigte anzeigen“, wieder abwählen → App zeigt ihn offen. | – | offen |
 | Einträge hinzufügen, ändern, löschen | `item_edit` | 1.0.0 | neu, nur simuliert | 1. Unter einer Liste Text eingeben, Enter. 2. Im Fenster Eintrag umbenennen (Enter). 3. ✕ zweimal → gelöscht. Jeweils in der App prüfen. | – | offen |
-| Abhaken für Nicht-Administratoren | `user_check` | 1.0.0 | neu, nur simuliert | 1. Option einschalten. 2. Mit Nicht-Admin-Benutzer abhaken klappt. 3. Andere Knöpfe fehlen. | – | offen |
 | Titel und Text bearbeiten | `note_edit` | 1.0.0 | neu, nur simuliert | Notiz öffnen, Titel und Text ändern, „Speichern“ → App zeigt neuen Text, Umlaute und Zeilenumbrüche korrekt | – | offen |
 | Notiz oder Liste anlegen | `note_create` | 1.0.0 | neu, nur simuliert | „Neue Notiz“ bzw. „Neue Liste“ mit Tag anlegen → erscheint in der App mit Tag | – | offen |
 | Farbe, Anheften, Archivieren | `note_style` | 1.0.0 | neu, nur simuliert | Farbe wählen, anheften, archivieren und zurückholen → App zeigt dasselbe | – | offen |
+| Kategorie Papierkorb | `trash` | 1.1.0 | neu, nur simuliert | 1. In der App eine Notiz löschen, „Jetzt abgleichen“. 2. Reiter Papierkorb zeigt sie mit Datum. 3. „Wiederherstellen“ → Notiz ist in App und Karte wieder da. | – | offen |
+| Endgültig löschen | `note_delete` | 1.1.0 | neu, nur simuliert | Im Papierkorb „Endgültig löschen“ zweimal klicken → Notiz ist auch im Papierkorb der App verschwunden | – | offen |
 | In den Papierkorb | `note_trash` | 1.0.0 | neu, nur simuliert | Entfernen → zweimal klicken → Notiz liegt in der App im Papierkorb und lässt sich dort wiederherstellen | – | offen |
 | Tags übernehmen und filtern | `labels` | 1.0.0 | neu, nicht mit echtem Konto gelesen | 1. Reiter Tags zeigt die Labels aus der App mit Anzahl. 2. Filter zeigt die richtigen Notizen. 3. Todo-Entität hat Attribut `labels`. | – | offen |
 | Tags zuweisen | `label_assign` | 1.0.0 | neu, nur simuliert | Im Fenster Tag an- und abwählen → App zeigt die Änderung | – | offen |
@@ -32,3 +32,5 @@ Funktioniert eine davon bei dir (oder nicht)? Fahr in der Karte über „Experim
 |---|---|---|---|
 | Anmeldung mit OAuth-Token (`oauth_exchange`) | 15.12.2026 | Google Notizen Sync 1.0.0, Logik übernommen | Thorsten („Anmeldung läuft sehr gut“) |
 | Listen als Todo-Listen und Abgleich (`todo_lists`) | 15.12.2026 | Google Notizen Sync 1.0.0, Logik übernommen | Thorsten („Synchronisierung läuft sehr gut“) |
+| Hinweis auf neue Version (`update_check`) | 15.12.2026 | 1.0.0 | Rückmeldung „funktioniert“ aus der Karte (Home Assistant 2026.12.2) |
+| Abhaken für Nicht-Administratoren (`user_check`) | 15.12.2026 | 1.0.0 | Rückmeldung „funktioniert“ aus der Karte (Home Assistant 2026.12.2) |

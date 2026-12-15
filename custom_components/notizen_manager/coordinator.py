@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): fed5a2ebeeac9e0193c5b3f0417e84e605f015c8357631716c259ac8ff26669b
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): e06d7484ef65d2342bfec8f078d8d948aa3839b772341be8550333c054d0b2a1
 """Koordinator: hält den Stand aus Google Notizen und schreibt Änderungen."""
 
 from __future__ import annotations
@@ -62,6 +62,7 @@ class NotizenManagerCoordinator(DataUpdateCoordinator[dict[str, KeepList]]):
         self.last_error: str | None = None
         self.mirror: Any = None  # MirrorManager, wird in __init__.py gesetzt
         self.labels: dict[str, KeepLabel] = {}
+        self.trash: dict[str, KeepList] = {}
         # Protokoll seit Start für die Karte (Einstellungen → Ereignisse)
         self.events: deque[dict[str, Any]] = deque(maxlen=EVENT_LOG_SIZE)
 
@@ -97,6 +98,7 @@ class NotizenManagerCoordinator(DataUpdateCoordinator[dict[str, KeepList]]):
         self.client.sync()
         snapshot = self.client.snapshot()
         self.labels = self.client.labels()
+        self.trash = self.client.trash_snapshot()
         self._keep_state = self.client.dump()
         return result, snapshot
 

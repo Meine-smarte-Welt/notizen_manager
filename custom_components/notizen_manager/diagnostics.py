@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 69f614250c5dc1ea555ec10dae7b87064e63af82fdf0a1fc2716a2b52c51ad4d
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 4b55240566ee458762ca053636af72654604c24fc52e0681ad1916c0e91e5f1d
 """Anonymisierter Diagnose-Download (keine Texte, keine Tokens)."""
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ async def async_get_config_entry_diagnostics(
             "lists_total": sum(1 for n in data.values() if n.kind == "list"),
             "notes_total": sum(1 for n in data.values() if n.kind == "note"),
             "labels_total": len(coordinator.labels),
+            "trash_total": len(coordinator.trash),
             "lists_selected_found": sum(1 for i in selected if i in data),
             "items_per_selected_list": [
                 {

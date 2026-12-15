@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 6fe93380ccf81c3476b144c790037602ab66a79ea6516ac5e697a61dd46ca6d0
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): fce8cbcaf2fdcf0673335302026e50e601e39230c4dc093324917eb753f718bc
 """Zugriff auf Google Notizen (Google Keep) über gkeepapi.
 
 Google bietet für private Konten keine offizielle Keep-Schnittstelle an.
@@ -60,6 +60,7 @@ class KeepList:
     color: str = "DEFAULT"
     pinned: bool = False
     edited: str | None = None  # ISO-Zeitpunkt der letzten Änderung
+    trashed: str | None = None  # ISO-Zeitpunkt, seit dem die Notiz im Papierkorb liegt
 
 
 KeepNote = KeepList
@@ -191,13 +192,33 @@ class KeepClient:
 
     def snapshot(self) -> dict[str, KeepList]:
         """Alle Notizen und Listen mit Einträgen (ohne Papierkorb)."""
+        return self._convert(self._notes())
+
+    def trash_snapshot(self) -> dict[str, KeepList]:
+        """Notizen und Listen im Papierkorb (noch nicht endgültig gelöscht)."""
+        return self._convert(
+            [
+                node
+                for node in self._keep.all()
+                if isinstance(node, (gkeep_node.List, gkeep_node.Note))
+                and node.trashed
+                and not node.deleted
+            ],
+            trash=True,
+        )
+
+    @staticmethod
+    def _iso(value: Any) -> str | None:
+        try:
+            return value.isoformat() if value else None
+        except Exception:  # noqa: BLE001 - Zeitstempel sind optional
+            return None
+
+    def _convert(self, nodes: list, trash: bool = False) -> dict[str, KeepList]:
         result: dict[str, KeepList] = {}
-        for node in self._notes():
+        for node in nodes:
             is_list = isinstance(node, gkeep_node.List)
-            try:
-                edited = node.timestamps.edited.isoformat() if node.timestamps.edited else None
-            except Exception:  # noqa: BLE001 - Zeitstempel sind optional
-                edited = None
+            edited = self._iso(getattr(node.timestamps, "edited", None))
             color = getattr(node.color, "value", "DEFAULT")
             result[node.id] = KeepList(
                 uid=node.id,
@@ -215,6 +236,7 @@ class KeepClient:
                 color=color if color in KEEP_COLORS else "DEFAULT",
                 pinned=bool(node.pinned),
                 edited=edited,
+                trashed=self._iso(getattr(node.timestamps, "trashed", None)) if trash else None,
             )
         return result
 
@@ -328,6 +350,24 @@ class KeepClient:
 
     def trash_note(self, note_id: str) -> None:
         self._get_node(note_id).trash()
+
+    def _get_trashed(self, note_id: str) -> gkeep_node.TopLevelNode:
+        node = self._keep.get(note_id)
+        if (
+            not isinstance(node, (gkeep_node.List, gkeep_node.Note))
+            or not node.trashed
+            or node.deleted
+        ):
+            raise KeepConnectionError(f"Notiz {note_id} nicht im Papierkorb")
+        return node
+
+    def restore_note(self, note_id: str) -> None:
+        """Aus dem Papierkorb zurückholen."""
+        self._get_trashed(note_id).untrash()
+
+    def delete_note(self, note_id: str) -> None:
+        """Endgültig löschen (nur aus dem Papierkorb heraus)."""
+        self._get_trashed(note_id).delete()
 
     def create_label(self, name: str) -> str:
         if self._keep.findLabel(name) is not None:

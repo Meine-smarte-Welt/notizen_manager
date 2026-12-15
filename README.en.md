@@ -24,17 +24,17 @@ Brings your **Google Keep** notes into Home Assistant: lists as **to-do lists** 
 
 ## Features
 
-- **Own card** with the categories Notes, Lists, Tags and Settings: check items with a tap, edit titles, texts and items, assign tags, create/rename/delete tags, color, pin, archive, create notes and lists, move to trash. Search, sort, tag filter, status chips.
+- **Own card** with the categories Notes, Lists, Tags, Trash and Settings: check items with a tap, edit titles, texts and items, assign tags, create/rename/delete tags, color, pin, archive, create notes and lists, move to trash, restore or delete forever from the trash. Search, sort, tag filter, status chips.
 - Every selected list becomes a **to-do entity** with attribute `labels`.
 - Changes from Home Assistant are sent immediately; changes from the app are polled (default 5 minutes, 1–60) or fetched with `notizen_manager.sync_now`.
 - Linking with existing to-do lists, create list, events `notizen_manager_item_added` / `notizen_manager_item_completed`, sensors, diagnostics, several accounts.
-- **Confirmed:** sign-in with OAuth token and list sync (tested by the author with Google Notizen Sync 1.0.0). **Everything else is experimental**, marked orange in the card, see [EXPERIMENTELL.md](EXPERIMENTELL.md) (German). Hover (or tap) “Experimental” and send ✓ or ✕.
+- **Confirmed:** sign-in with OAuth token, list sync, version notice and checking for non-administrators. **Everything else is experimental**, marked orange in the card, see [EXPERIMENTELL.md](EXPERIMENTELL.md) (German). Hover (or tap) “Experimental” and send ✓ or ✕.
 
 <img src="docs/images/karte-listen.webp" alt="Card, lists category with checkboxes (test data)" width="420">
 
 ## Installation and setup
 
-Home Assistant 2025.6+. HACS → custom repository `https://github.com/Meine-smarte-Welt/notizen_manager` (type Integration), or copy `custom_components/notizen_manager` manually. Restart, then Settings → Devices & services → Add integration → **Notizen Manager**. The card resource is registered automatically (YAML dashboards: add `/notizen_manager_files/notizen-manager-card.js?v=1.0.0` as module).
+Home Assistant 2025.6+. HACS → custom repository `https://github.com/Meine-smarte-Welt/notizen_manager` (type Integration), or copy `custom_components/notizen_manager` manually. Restart, then Settings → Devices & services → Add integration → **Notizen Manager**. The card resource is registered automatically (YAML dashboards: add `/notizen_manager_files/notizen-manager-card.js?v=1.1.0` as module).
 
 **Token:** open a private window, go to `https://accounts.google.com/EmbeddedSetup`, sign in and click **I agree** (the page may spin forever). Press **F12** → Application/Storage → Cookies → `https://accounts.google.com`, copy the value of **`oauth_token`** (starts with `oauth2_4/`) and paste it within a few minutes. A master token (`aas_et/…`) can be entered directly. It grants full access to your Google account and is only stored in Home Assistant.
 
@@ -45,7 +45,7 @@ type: custom:notizen-manager-card
 default_tab: lists
 ```
 
-Options: `entry_id`, `title`, `show_title`, `show_icon`, `show_notes`, `show_lists`, `show_labels`, `show_settings`, `default_tab`, `show_stats`, `show_search`, `show_filter_bar`, `default_sort` (`edited`, `title`, `open`), `show_preview`, `show_checked`, `show_archived`, `max_rows`, `zoom`, `read_only`, colors `color_*` (see German README).
+Options: `entry_id`, `title`, `show_title`, `show_icon`, `show_notes`, `show_lists`, `show_labels`, `show_trash`, `show_settings`, `default_tab`, `show_stats`, `show_search`, `show_filter_bar`, `default_sort` (`edited`, `title`, `open`), `show_preview`, `show_checked`, `show_archived`, `max_rows`, `zoom`, `read_only`, colors `color_*` (see German README).
 
 Only administrators can make changes. The option “Allow non-administrators to check items” lets everyone check items.
 
@@ -55,7 +55,7 @@ Connections go to Google and to `api.github.com` (version check every 12 hours).
 
 ## Known limitations
 
-No official API · app changes arrive with the next poll · card, editing and tags are only tested against a simulated API and in a browser with test data · images, reminders, collaborators and sub-items are not edited · ✕ feedback does not hide the badge · English and Dutch texts not checked by native speakers.
+No official API · app changes arrive with the next poll · card, editing, tags and trash are only tested against a simulated API and in a browser with test data · images, reminders, collaborators and sub-items are not edited · ✕ feedback does not hide the badge · English and Dutch texts not checked by native speakers.
 
 ## Meine smarte Welt
 
@@ -65,7 +65,8 @@ No official API · app changes arrive with the next poll · card, editing and ta
 
 | Version | Changes |
 |---|---|
-| **1.0.0** | Notizen Manager: new domain, own card, editing and checking in the card, Google Keep tags, update notice, Dutch |
+| **1.1.0** | Trash category (view, restore, delete forever), new green logo, version notice and checking for non-administrators confirmed |
+| 1.0.0 | Notizen Manager: new domain, own card, editing and checking in the card, Google Keep tags, update notice, Dutch |
 
 File checksums: see the [German README](README.md#datei-integrität).
 

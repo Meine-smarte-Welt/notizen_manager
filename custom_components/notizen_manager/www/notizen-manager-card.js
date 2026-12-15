@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): dfc8a72341f8469e67a6f7483711b2ee3fd05a30211ab6bb7594d6ff7c7c8e0d
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): a7475cc2e313e2cd4a472d1e760bd9a760f4b33308fabd49bee7f8400839e839
 /**
  * Notizen Manager – Dashboard-Karte
  * Teil der Integration notizen_manager (Meine smarte Welt).
@@ -12,20 +12,21 @@
  * - Schreiben nur, wenn die Integration es erlaubt (Administratoren; Abhaken
  *   optional für alle). Riskantes (Löschen) mit Zwei-Klick-Bestätigung.
  */
-import { mswMarke, mswEinstellungen } from "./msw-rueckmeldung.js?v=1.0.0";
+import { mswMarke, mswEinstellungen } from "./msw-rueckmeldung.js?v=1.1.0";
 
-const CARD_VERSION = "1.0.0";
+const CARD_VERSION = "1.1.0";
 const DOMAIN = "notizen_manager";
 const PROJEKT = "notizen_manager";
 const BRAND_ICON = `/${DOMAIN}_brand/icon.png`;
 const RELEASES_URL = "https://github.com/Meine-smarte-Welt/notizen_manager/releases";
 const FEEDBACK_KEY = "notizen_manager_feedback";
 
-const TAB_ORDER = ["notes", "lists", "labels", "settings"];
+const TAB_ORDER = ["notes", "lists", "labels", "trash", "settings"];
 const TAB_META = {
   notes: { icon: "mdi:note-text-outline", label: "tab_notes" },
   lists: { icon: "mdi:format-list-checks", label: "tab_lists" },
   labels: { icon: "mdi:tag-multiple-outline", label: "tab_labels" },
+  trash: { icon: "mdi:delete-outline", label: "tab_trash" },
   settings: { icon: "mdi:cog", label: "tab_settings" },
 };
 const CATEGORY_ICON_COLOR_KEYS = Object.fromEntries(TAB_ORDER.map((k) => [k, `color_icon_${k}`]));
@@ -45,6 +46,7 @@ const CONFIG_DEFAULTS = {
   show_notes: true,
   show_lists: true,
   show_labels: true,
+  show_trash: true,
   show_settings: true,
   default_tab: "notes",
   max_rows: 0,
@@ -84,14 +86,14 @@ const G = {
 };
 const EXPERIMENTAL = [
   { key: "card", since: "1.0.0", gruppe: G.card, label: { de: "Eigene Karte (Notizen, Listen, Tags, Einstellungen)", en: "Own card (notes, lists, tags, settings)", nl: "Eigen kaart (notities, lijsten, labels, instellingen)" } },
-  { key: "update_check", since: "1.0.0", gruppe: G.card, label: { de: "Hinweis auf neue Version (GitHub, alle 12 Stunden)", en: "New version notice (GitHub, every 12 hours)", nl: "Melding nieuwe versie (GitHub, elke 12 uur)" } },
   { key: "item_check", since: "1.0.0", gruppe: G.lists, label: { de: "Listeneinträge in der Karte abhaken", en: "Check list items in the card", nl: "Lijstitems in de kaart afvinken" } },
   { key: "item_edit", since: "1.0.0", gruppe: G.lists, label: { de: "Einträge hinzufügen, ändern und löschen", en: "Add, edit and delete items", nl: "Items toevoegen, wijzigen en verwijderen" } },
-  { key: "user_check", since: "1.0.0", gruppe: G.lists, label: { de: "Abhaken auch für Nicht-Administratoren (Option)", en: "Checking for non-administrators (option)", nl: "Afvinken ook voor niet-beheerders (optie)" } },
   { key: "note_edit", since: "1.0.0", gruppe: G.notes, label: { de: "Titel und Text bearbeiten", en: "Edit title and text", nl: "Titel en tekst bewerken" } },
   { key: "note_create", since: "1.0.0", gruppe: G.notes, label: { de: "Notiz oder Liste anlegen", en: "Create note or list", nl: "Notitie of lijst aanmaken" } },
   { key: "note_style", since: "1.0.0", gruppe: G.notes, label: { de: "Farbe, Anheften und Archivieren", en: "Color, pin and archive", nl: "Kleur, vastmaken en archiveren" } },
   { key: "note_trash", since: "1.0.0", gruppe: G.notes, label: { de: "In den Papierkorb verschieben", en: "Move to trash", nl: "Naar prullenbak verplaatsen" } },
+  { key: "trash", since: "1.1.0", gruppe: G.notes, label: { de: "Kategorie Papierkorb: ansehen und wiederherstellen", en: "Trash category: view and restore", nl: "Categorie prullenbak: bekijken en terugzetten" } },
+  { key: "note_delete", since: "1.1.0", gruppe: G.notes, label: { de: "Im Papierkorb endgültig löschen", en: "Delete forever from trash", nl: "Definitief verwijderen uit prullenbak" } },
   { key: "labels", since: "1.0.0", gruppe: G.labels, label: { de: "Tags aus Google Notizen übernehmen und filtern", en: "Import and filter Google Keep tags", nl: "Labels uit Google Keep overnemen en filteren" } },
   { key: "label_assign", since: "1.0.0", gruppe: G.labels, label: { de: "Tags zuweisen und entfernen", en: "Assign and remove tags", nl: "Labels toewijzen en verwijderen" } },
   { key: "label_manage", since: "1.0.0", gruppe: G.labels, label: { de: "Tags anlegen, umbenennen und löschen", en: "Create, rename and delete tags", nl: "Labels aanmaken, hernoemen en verwijderen" } },
@@ -106,6 +108,10 @@ const EXPERIMENTAL = [
 /* ------------------------------------------------------------------ */
 const I18N = {
   de: {
+    tab_trash: "Papierkorb", trash_tab_hint: "Gelöschte Notizen und Listen. Google Notizen leert den Papierkorb nach 7 Tagen von selbst.",
+    trash_empty: "Der Papierkorb ist leer.", restore: "Wiederherstellen", restored: "Wiederhergestellt.", delete_forever: "Endgültig löschen",
+    delete_forever_confirm: "Wirklich endgültig löschen?", deleted: "Endgültig gelöscht.", trashed_at: "Im Papierkorb seit {t}",
+    ev_card_note_restore: "Wiederhergestellt: {list}", ev_card_note_delete: "Endgültig gelöscht: {list}",
     tab_notes: "Notizen", tab_lists: "Listen", tab_labels: "Tags", tab_settings: "Einstellungen",
     stat_notes: "Notizen", stat_lists: "Listen", stat_open: "Offen", stat_pinned: "Angeheftet", stat_archived: "Archiviert",
     search: "Suchen …", sort_edited: "Zuletzt geändert", sort_title: "Titel A–Z", sort_open: "Meiste offene Einträge",
@@ -141,6 +147,10 @@ const I18N = {
     exp_hint: "Diese Funktion ist noch nicht bestätigt. Funktioniert sie bei dir? Dann gib uns Rückmeldung.",
   },
   en: {
+    tab_trash: "Trash", trash_tab_hint: "Deleted notes and lists. Google Keep empties the trash automatically after 7 days.",
+    trash_empty: "The trash is empty.", restore: "Restore", restored: "Restored.", delete_forever: "Delete forever",
+    delete_forever_confirm: "Really delete forever?", deleted: "Deleted forever.", trashed_at: "In trash since {t}",
+    ev_card_note_restore: "Restored: {list}", ev_card_note_delete: "Deleted forever: {list}",
     tab_notes: "Notes", tab_lists: "Lists", tab_labels: "Tags", tab_settings: "Settings",
     stat_notes: "Notes", stat_lists: "Lists", stat_open: "Open", stat_pinned: "Pinned", stat_archived: "Archived",
     search: "Search …", sort_edited: "Last edited", sort_title: "Title A–Z", sort_open: "Most open items",
@@ -176,6 +186,10 @@ const I18N = {
     exp_hint: "This feature is not confirmed yet. Does it work for you? Please give feedback.",
   },
   nl: {
+    tab_trash: "Prullenbak", trash_tab_hint: "Verwijderde notities en lijsten. Google Keep leegt de prullenbak na 7 dagen automatisch.",
+    trash_empty: "De prullenbak is leeg.", restore: "Terugzetten", restored: "Teruggezet.", delete_forever: "Definitief verwijderen",
+    delete_forever_confirm: "Echt definitief verwijderen?", deleted: "Definitief verwijderd.", trashed_at: "In prullenbak sinds {t}",
+    ev_card_note_restore: "Teruggezet: {list}", ev_card_note_delete: "Definitief verwijderd: {list}",
     tab_notes: "Notities", tab_lists: "Lijsten", tab_labels: "Labels", tab_settings: "Instellingen",
     stat_notes: "Notities", stat_lists: "Lijsten", stat_open: "Open", stat_pinned: "Vastgemaakt", stat_archived: "Gearchiveerd",
     search: "Zoeken …", sort_edited: "Laatst gewijzigd", sort_title: "Titel A–Z", sort_open: "Meeste open items",
@@ -606,6 +620,7 @@ class NotizenManagerCard extends HTMLElement {
         const m = TAB_META[k];
         let badge = "";
         if (k === "lists" && counts.open) badge = `<span class="nm-count">${counts.open}</span>`;
+        if (k === "trash" && this._data?.trash?.length) badge = `<span class="nm-count nm-muted-count">${this._data.trash.length}</span>`;
         if (k === "settings" && upd) badge = `<span class="nm-count nm-warnbg">↑</span>`;
         return `<button type="button" class="nm-tab" role="tab" data-act="tab" data-tab="${k}" aria-selected="${k === this._tab}" title="${esc(this._t(m.label))}">
           <ha-icon icon="${m.icon}" style="color:var(--nm-icon-${k})"></ha-icon><span>${esc(this._t(m.label))}</span>${badge}</button>`;
@@ -636,7 +651,7 @@ class NotizenManagerCard extends HTMLElement {
 
   _renderStats() {
     const el = this._root.querySelector(".nm-stats");
-    if (!this._config.show_stats || !this._data || this._tab === "settings") {
+    if (!this._config.show_stats || !this._data || this._tab === "settings" || this._tab === "trash") {
       el.hidden = true;
       return;
     }
@@ -742,6 +757,7 @@ class NotizenManagerCard extends HTMLElement {
     else if (this._tab === "notes") html = this._htmlNotes();
     else if (this._tab === "lists") html = this._htmlLists();
     else if (this._tab === "labels") html = this._htmlLabels();
+    else if (this._tab === "trash") html = this._htmlTrash();
     else html = this._htmlSettings();
     el.innerHTML = html;
     this._fillBadges(el);
@@ -865,6 +881,34 @@ class NotizenManagerCard extends HTMLElement {
     return html + `</div>`;
   }
 
+  _htmlTrash() {
+    const list = [...(this._data.trash || [])].sort((a, b) => String(b.trashed || "").localeCompare(String(a.trashed || "")));
+    const canWrite = this._canWrite();
+    let html = `<div class="nm-hint"><ha-icon icon="mdi:delete-outline"></ha-icon><span>${esc(this._t("trash_tab_hint"))}</span>${this._exp("trash", "tab")}</div>`;
+    if (!list.length) return html + `<div class="nm-empty">${esc(this._t("trash_empty"))}</div>`;
+    const { rows, more } = this._limit(list);
+    html += `<div class="nm-rows">`;
+    for (const n of rows) {
+      const isList = n.kind === "list";
+      const preview = isList ? n.items.map((i) => (i.checked ? "☑ " : "☐ ") + i.text).join(" · ") : n.text;
+      const ck = `delete:${n.note}`;
+      html += `<div class="nm-row nm-trashrow" ${this._stripe(n)}>
+        <span class="nm-ricon"><ha-icon icon="${isList ? "mdi:format-list-checks" : "mdi:note-text-outline"}" style="color:var(--nm-icon-trash)"></ha-icon></span>
+        <span class="nm-rmain"><span class="nm-rtitle">${esc(n.title || this._t("untitled"))}</span>
+          ${preview ? `<span class="nm-rsub">${esc(preview.slice(0, 160))}</span>` : ""}
+          <span class="nm-rsub">${esc(this._t("trashed_at", { t: this._fmtTime(n.trashed) }))}</span>
+          <span class="nm-rpills">${this._labelPills(n)}</span>
+          ${
+            canWrite
+              ? `<span class="nm-btnrow"><button type="button" class="nm-btn nm-small nm-primary" data-act="restore" data-note="${esc(n.note)}"><ha-icon icon="mdi:restore"></ha-icon>${esc(this._t("restore"))}</button>
+                 <button type="button" class="nm-btn nm-small nm-danger" data-act="delete-forever" data-note="${esc(n.note)}">${esc(this._confirm === ck ? this._t("delete_forever_confirm") : this._t("delete_forever"))}</button>${this._exp("note_delete", "row-" + n.note)}</span>`
+              : ""
+          }</span></div>`;
+    }
+    html += `</div>`;
+    return html + (more ? `<div class="nm-more">${esc(this._t("more_rows", { n: more }))}</div>` : "");
+  }
+
   _htmlSettings() {
     const d = this._data;
     const upd = d.update || {};
@@ -875,7 +919,6 @@ class NotizenManagerCard extends HTMLElement {
     else if (upd.latest) state = `<span class="nm-oktext">${esc(this._t("v_current"))}</span>`;
     const releaseUrl = String(upd.release_url || "").startsWith("https://github.com/") ? upd.release_url : RELEASES_URL;
     const version =
-      this._expHint("update_check", "version") +
       this._line(this._t("v_integration"), esc(d.version)) +
       this._line(this._t("v_card"), esc(CARD_VERSION)) +
       this._line(this._t("v_latest"), esc(upd.latest || "–")) +
@@ -893,8 +936,7 @@ class NotizenManagerCard extends HTMLElement {
       this._line(this._t("interval"), esc(this._t("minutes", { n: d.scan_interval ?? "–" }))) +
       this._line(this._t("todo_lists"), String(todo)) +
       this._line(this._t("mirrors"), String(d.mirrors)) +
-      `<div class="nm-line"><span>${esc(this._t("users_check"))}</span><b>${esc(d.can_check && !d.can_write ? this._t("yes") : "–")}</b></div>` +
-      this._exp("user_check", "status");
+      `<div class="nm-line"><span>${esc(this._t("users_check"))}</span><b>${esc(d.can_check && !d.can_write ? this._t("yes") : "–")}</b></div>`;
     const options = `<p>${esc(this._t("options_hint"))}</p>${
       d.can_write ? `<div class="nm-btnrow"><a class="nm-btn" href="/config/integrations/integration/${DOMAIN}">${esc(this._t("open_options"))}</a></div>` : ""
     }`;
@@ -1245,6 +1287,14 @@ class NotizenManagerCard extends HTMLElement {
           await this._action("label_delete", { label: el.dataset.label });
         }
         break;
+      case "restore":
+        await this._action("note_restore", { note: el.dataset.note }, this._t("restored"));
+        break;
+      case "delete-forever":
+        if (this._armConfirm(`delete:${el.dataset.note}`)) {
+          await this._action("note_delete", { note: el.dataset.note }, this._t("deleted"));
+        }
+        break;
       case "sync":
         await this._action("sync_now", {}, this._t("synced"));
         break;
@@ -1344,6 +1394,9 @@ notizen-manager-card { display: block; }
 .nm-tab[aria-selected="true"] { color: var(--nm-color-tab-active); border-bottom-color: var(--nm-color-tab-active); }
 .nm-count { font-size: 11px; border-radius: 99px; padding: 0 6px; border: 1px solid var(--nm-color-warning); color: var(--nm-color-warning); }
 .nm-warnbg { background: var(--nm-color-warning); color: #1a231c; }
+.nm-count.nm-muted-count { border-color: var(--divider-color, #ccc); color: var(--secondary-text-color); }
+.nm-trashrow { cursor: default; }
+.nm-trashrow .nm-btnrow { margin-top: 6px; }
 @container nm (max-width: 480px) { .nm-tab span:not(.nm-count) { display: none; } }
 .nm-stats, .nm-filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 16px 0; align-items: center; }
 .nm-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--divider-color, #ccc); border-radius: 16px; background: none; color: inherit;
@@ -1484,6 +1537,7 @@ class NotizenManagerCardEditor extends HTMLElement {
           { name: "show_notes", selector: { boolean: {} } },
           { name: "show_lists", selector: { boolean: {} } },
           { name: "show_labels", selector: { boolean: {} } },
+          { name: "show_trash", selector: { boolean: {} } },
           { name: "show_settings", selector: { boolean: {} } },
           { name: "default_tab", selector: { select: { mode: "dropdown", options: tabOpts } } },
         ],
@@ -1516,7 +1570,7 @@ class NotizenManagerCardEditor extends HTMLElement {
   _label(schema) {
     const labels = {
       title: "Titel (leer = keine Überschrift)", entry_id: "Konto", show_notes: "Kategorie „Notizen“ anzeigen", show_lists: "Kategorie „Listen“ anzeigen",
-      show_labels: "Kategorie „Tags“ anzeigen", show_settings: "Kategorie „Einstellungen“ anzeigen", default_tab: "Start-Kategorie",
+      show_labels: "Kategorie „Tags“ anzeigen", show_trash: "Kategorie „Papierkorb“ anzeigen", show_settings: "Kategorie „Einstellungen“ anzeigen", default_tab: "Start-Kategorie",
       show_title: "Kopfzeile anzeigen", show_icon: "Logo anzeigen", show_stats: "Status-Chips anzeigen", show_search: "Suchfeld anzeigen",
       show_filter_bar: "Tag-Filter anzeigen", default_sort: "Sortierung", max_rows: "Höchstens so viele Zeilen (0 = alle)", zoom: "Zoom",
       show_preview: "Textvorschau bei Notizen", show_checked: "Erledigte Einträge einblendbar", show_archived: "Archivierte immer zeigen", read_only: "Nur lesen (keine Bedienelemente zum Ändern)",

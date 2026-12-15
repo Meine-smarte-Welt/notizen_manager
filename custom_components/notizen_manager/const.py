@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 5fccddfbf858ec045b86ce9ec114522a02a31f4d940201007af84786800b685c
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 6ae179019eaee5236f9ba9642aef46e0d9f1c63ef9bae472b0caa4532f1c309c
 """Konstanten der Integration notizen_manager (Notizen Manager)."""
 
 from typing import Final
@@ -8,7 +8,7 @@ from homeassistant.const import Platform
 DOMAIN: Final = "notizen_manager"
 NAME: Final = "Notizen Manager"
 MANUFACTURER: Final = "Google"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.1.0"
 GITHUB_REPO: Final = "Meine-smarte-Welt/notizen_manager"
 GITHUB_URL: Final = f"https://github.com/{GITHUB_REPO}"
 GITHUB_RELEASES_URL: Final = f"{GITHUB_URL}/releases"
@@ -82,8 +82,9 @@ URL_FEEDBACK: Final = "https://feedback.meinesmartewelt.de/"
 URL_TOKEN_HELP: Final = f"{GITHUB_URL}#token-erzeugen"
 
 # Experimentelle Funktionen (gleiche Schlüssel wie EXPERIMENTAL in der Karte
-# und in EXPERIMENTELL.md). Geprüft (von Thorsten bestätigt, 15.12.2026):
-# Anmeldung mit OAuth-Token und Abgleich der Listen als Todo-Listen.
+# und in EXPERIMENTELL.md). Geprüft: Anmeldung mit OAuth-Token und Abgleich
+# der Listen (15.12.2026), Abhaken für Nicht-Administratoren und Hinweis auf
+# neue Version (Rückmeldung „funktioniert“ zu 1.0.0).
 EXPERIMENTAL_FEATURES: Final = {
     "move_items": "Einträge in Home Assistant verschieben (Reihenfolge in Google Notizen)",
     "mirror": "Kopplung mit einer vorhandenen Home-Assistant-Todo-Liste",
@@ -99,6 +100,6 @@ EXPERIMENTAL_FEATURES: Final = {
     "labels": "Tags (Labels) aus Google Notizen übernehmen und filtern",
     "label_assign": "Tags in der Karte zuweisen und entfernen",
     "label_manage": "Tags anlegen, umbenennen und löschen",
-    "user_check": "Abhaken auch für Nicht-Administratoren (Option)",
-    "update_check": "Hinweis auf neue Version (GitHub, alle 12 Stunden)",
+    "trash": "Kategorie Papierkorb: ansehen und wiederherstellen",
+    "note_delete": "Notiz im Papierkorb endgültig löschen",
 }

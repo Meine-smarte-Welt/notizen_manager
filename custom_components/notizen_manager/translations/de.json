@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Google Notizen verbinden",
+        "description": "Google bietet für private Konten keine offizielle Schnittstelle zu Google Notizen. Diese Integration nutzt deshalb die inoffizielle Schnittstelle der App und braucht ein Token.\n\n**Token:** Entweder einen Master-Token (beginnt mit `aas_et/`) oder einen OAuth-Token (beginnt mit `oauth2_4/`). Den OAuth-Token bekommst du im Browser über {embedded_setup}, Schritt für Schritt erklärt hier: {token_help}\n\nDas Token gibt vollen Zugriff auf dein Google-Konto. Es wird nur in Home Assistant gespeichert.\n\nGefällt dir die Integration? [YouTube abonnieren]({youtube}) · [Unterstützen]({linktree})",
+        "data": {
+          "email": "E-Mail-Adresse des Google-Kontos",
+          "token": "Token"
+        },
+        "data_description": {
+          "email": "Die Adresse, mit der du dich bei Google Notizen anmeldest.",
+          "token": "OAuth-Token (oauth2_4/…) oder Master-Token (aas_et/…). Ein OAuth-Token wird einmalig in einen Master-Token getauscht."
+        }
+      },
+      "lists": {
+        "title": "Listen auswählen",
+        "description": "In deinem Konto wurden {count} Listen gefunden. Jede ausgewählte Liste erscheint als Todo-Liste in Home Assistant. Alle Notizen, Listen und Tags siehst und bearbeitest du zusätzlich in der Karte „Notizen Manager“.",
+        "data": {
+          "lists": "Listen"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neu anmelden",
+        "description": "Google hat das gespeicherte Token für {email} abgelehnt. Bitte gib ein neues Token ein (Anleitung: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Token ändern",
+        "description": "Neues Token für {email} eingeben (Anleitung: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Google hat das Token abgelehnt. OAuth-Token sind nur wenige Minuten gültig und nur einmal verwendbar – hol dir bitte ein neues.",
+      "invalid_format": "Das Token muss mit oauth2_4/ oder aas_et/ beginnen.",
+      "cannot_connect": "Google Notizen ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler, Details im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Google-Konto ist bereits eingerichtet.",
+      "reauth_successful": "Neu angemeldet.",
+      "reconfigure_successful": "Token geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notizen Manager",
+        "description": "**Version {version}** · {update_info}\n\nRückmeldung oder Wunsch: {feedback}\n\n[YouTube abonnieren]({youtube}) · [Unterstützen]({linktree})",
+        "data": {
+          "lists": "Listen als Todo-Liste",
+          "scan_interval": "Abfrage von Google Notizen alle",
+          "new_items_top": "Neue Einträge oben einfügen",
+          "create_list": "Neue Liste in Google Notizen anlegen (experimentell)",
+          "allow_users_check": "Abhaken in der Karte auch für Nicht-Administratoren (experimentell)"
+        },
+        "data_description": {
+          "scan_interval": "Änderungen aus Home Assistant gehen sofort zu Google. Änderungen aus der App holt Home Assistant in diesem Abstand.",
+          "create_list": "Titel eingeben, um eine leere Liste anzulegen. Sie wird automatisch ausgewählt. Leer lassen, um nichts anzulegen.",
+          "allow_users_check": "Alle anderen Änderungen in der Karte bleiben Administratoren vorbehalten."
+        }
+      },
+      "mirrors": {
+        "title": "Mit vorhandener Todo-Liste koppeln (experimentell)",
+        "description": "Optional: Wähle für eine Liste eine vorhandene Todo-Liste in Home Assistant, z. B. die Einkaufsliste. Beide werden dann in beide Richtungen abgeglichen (Text und Erledigt-Status). Beim ersten Abgleich wird nur ergänzt, nichts gelöscht. Feld leeren hebt die Kopplung auf."
+      }
+    },
+    "error": {
+      "create_failed": "Die Liste konnte nicht angelegt werden."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_items": {
+        "name": "Offene Einträge"
+      },
+      "last_sync": {
+        "name": "Letzter Abgleich"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Google hat die Anmeldung abgelehnt. Bitte unter Einstellungen → Geräte & Dienste neu anmelden."
+    },
+    "write_failed": {
+      "message": "Änderung konnte nicht an Google Notizen gesendet werden: {error}"
+    },
+    "no_entry": {
+      "message": "Kein eingerichtetes Notizen-Manager-Konto gefunden."
+    }
+  },
+  "services": {
+    "sync_now": {
+      "name": "Jetzt abgleichen",
+      "description": "Holt sofort den neuesten Stand aus Google Notizen und gleicht gekoppelte Listen ab.",
+      "fields": {
+        "entry_id": {
+          "name": "Konto",
+          "description": "Leer = alle Konten."
+        }
+      }
+    },
+    "create_list": {
+      "name": "Liste anlegen",
+      "description": "Legt eine neue, leere Liste in Google Notizen an und zeigt sie als Todo-Liste an (experimentell).",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Name der neuen Liste."
+        },
+        "entry_id": {
+          "name": "Konto",
+          "description": "Leer = erstes Konto."
+        }
+      }
+    }
+  }
+}

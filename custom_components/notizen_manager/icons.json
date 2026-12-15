@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "open_items": { "default": "mdi:format-list-checks" },
+      "last_sync": { "default": "mdi:cloud-sync-outline" }
+    }
+  },
+  "services": {
+    "sync_now": { "service": "mdi:cloud-refresh-outline" },
+    "create_list": { "service": "mdi:playlist-plus" }
+  }
+}

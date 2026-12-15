@@ -1,0 +1,29 @@
+{
+  "domain": "notizen_manager",
+  "name": "Notizen Manager",
+  "after_dependencies": [
+    "lovelace"
+  ],
+  "codeowners": [
+    "@Meine-smarte-Welt"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "todo",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/Meine-smarte-Welt/notizen_manager",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Meine-smarte-Welt/notizen_manager/issues",
+  "loggers": [
+    "gkeepapi",
+    "gpsoauth"
+  ],
+  "requirements": [
+    "gkeepapi==0.17.1",
+    "gpsoauth==3.0.1"
+  ],
+  "version": "1.0.0"
+}

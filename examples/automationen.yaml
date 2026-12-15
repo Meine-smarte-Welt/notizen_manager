@@ -1,0 +1,34 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 8b2689d0ecd2951f141018ccfb63e7fe22765efdb293d2f1658ea1424c2b9ad7
+# Beispiele für Notizen Manager
+
+# 1) Benachrichtigung, wenn jemand in der App etwas auf die Einkaufsliste setzt
+- alias: "Notizen Manager: neuer Eintrag auf der Einkaufsliste"
+  triggers:
+    - trigger: event
+      event_type: notizen_manager_item_added
+      event_data:
+        list: "Einkauf"
+  actions:
+    - action: notify.notify
+      data:
+        message: "Neu auf der Einkaufsliste: {{ trigger.event.data.item }}"
+
+# 2) Per Sprachassistent oder Knopf etwas hinzufügen
+- alias: "Notizen Manager: Milch nachkaufen"
+  triggers:
+    - trigger: state
+      entity_id: input_button.milch_leer
+  actions:
+    - action: todo.add_item
+      target:
+        entity_id: todo.einkauf
+      data:
+        item: "Milch"
+
+# 3) Abends sofort abgleichen (statt auf das Abfrageintervall zu warten)
+- alias: "Notizen Manager: abends abgleichen"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: notizen_manager.sync_now

@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Google Keep",
+        "description": "Google offers no official Google Keep API for personal accounts. This integration therefore uses the app's unofficial API and needs a token.\n\n**Token:** Either a master token (starts with `aas_et/`) or an OAuth token (starts with `oauth2_4/`). You get the OAuth token in your browser via {embedded_setup}, explained step by step here: {token_help}\n\nThe token grants full access to your Google account. It is stored in Home Assistant only.\n\nLike this integration? [Subscribe on YouTube]({youtube}) · [Support]({linktree})",
+        "data": {
+          "email": "Google account email",
+          "token": "Token"
+        },
+        "data_description": {
+          "email": "The address you use to sign in to Google Keep.",
+          "token": "OAuth token (oauth2_4/…) or master token (aas_et/…). An OAuth token is exchanged once for a master token."
+        }
+      },
+      "lists": {
+        "title": "Select lists",
+        "description": "{count} lists were found in your account. Each selected list appears as a to-do list in Home Assistant. You can also view and edit all notes, lists and tags in the “Notizen Manager” card.",
+        "data": {
+          "lists": "Lists"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Google rejected the stored token for {email}. Please enter a new token (guide: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change token",
+        "description": "Enter a new token for {email} (guide: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Google rejected the token. OAuth tokens are valid for a few minutes and can be used only once – please get a new one.",
+      "invalid_format": "The token must start with oauth2_4/ or aas_et/.",
+      "cannot_connect": "Google Keep is not reachable.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This Google account is already configured.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Token changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notizen Manager",
+        "description": "**Version {version}** · {update_info}\n\nFeedback or wishes: {feedback}\n\n[Subscribe on YouTube]({youtube}) · [Support]({linktree})",
+        "data": {
+          "lists": "Lists as to-do lists",
+          "scan_interval": "Poll Google Keep every",
+          "new_items_top": "Add new items at the top",
+          "create_list": "Create a new list in Google Keep (experimental)",
+          "allow_users_check": "Allow non-administrators to check items in the card (experimental)"
+        },
+        "data_description": {
+          "scan_interval": "Changes from Home Assistant are sent to Google immediately. Changes made in the app are fetched at this interval.",
+          "create_list": "Enter a title to create an empty list. It is selected automatically. Leave empty to create nothing.",
+          "allow_users_check": "All other changes in the card remain limited to administrators."
+        }
+      },
+      "mirrors": {
+        "title": "Link with an existing to-do list (experimental)",
+        "description": "Optional: pick an existing Home Assistant to-do list for a list, e.g. the shopping list. Both are then synced in both directions (text and completed state). The first sync only adds, it never deletes. Clear a field to remove the link."
+      }
+    },
+    "error": {
+      "create_failed": "The list could not be created."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_items": {
+        "name": "Open items"
+      },
+      "last_sync": {
+        "name": "Last sync"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Google rejected the sign-in. Please re-authenticate under Settings → Devices & services."
+    },
+    "write_failed": {
+      "message": "Change could not be sent to Google Keep: {error}"
+    },
+    "no_entry": {
+      "message": "No configured Notizen Manager account found."
+    }
+  },
+  "services": {
+    "sync_now": {
+      "name": "Sync now",
+      "description": "Fetches the latest state from Google Keep immediately and syncs linked lists.",
+      "fields": {
+        "entry_id": {
+          "name": "Account",
+          "description": "Empty = all accounts."
+        }
+      }
+    },
+    "create_list": {
+      "name": "Create list",
+      "description": "Creates a new empty list in Google Keep and shows it as a to-do list (experimental).",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "Name of the new list."
+        },
+        "entry_id": {
+          "name": "Account",
+          "description": "Empty = first account."
+        }
+      }
+    }
+  }
+}

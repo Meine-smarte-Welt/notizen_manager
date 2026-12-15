@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Google Keep verbinden",
+        "description": "Google biedt voor privéaccounts geen officiële Google Keep-API. Deze integratie gebruikt daarom de onofficiële API van de app en heeft een token nodig.\n\n**Token:** een master-token (begint met `aas_et/`) of een OAuth-token (begint met `oauth2_4/`). Het OAuth-token krijg je in de browser via {embedded_setup}, stap voor stap uitgelegd hier: {token_help}\n\nHet token geeft volledige toegang tot je Google-account. Het wordt alleen in Home Assistant opgeslagen.\n\nVind je de integratie goed? [Abonneren op YouTube]({youtube}) · [Steunen]({linktree})",
+        "data": {
+          "email": "E-mailadres van het Google-account",
+          "token": "Token"
+        },
+        "data_description": {
+          "email": "Het adres waarmee je bij Google Keep inlogt.",
+          "token": "OAuth-token (oauth2_4/…) of master-token (aas_et/…). Een OAuth-token wordt eenmalig omgewisseld voor een master-token."
+        }
+      },
+      "lists": {
+        "title": "Lijsten kiezen",
+        "description": "Er zijn {count} lijsten in je account gevonden. Elke gekozen lijst verschijnt als takenlijst in Home Assistant. Alle notities, lijsten en labels zie en bewerk je bovendien in de kaart “Notizen Manager”.",
+        "data": {
+          "lists": "Lijsten"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden",
+        "description": "Google heeft het opgeslagen token voor {email} geweigerd. Voer een nieuw token in (handleiding: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Token wijzigen",
+        "description": "Voer een nieuw token in voor {email} (handleiding: {token_help}).",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Google heeft het token geweigerd. OAuth-tokens zijn maar enkele minuten geldig en maar één keer bruikbaar – haal een nieuw token op.",
+      "invalid_format": "Het token moet beginnen met oauth2_4/ of aas_et/.",
+      "cannot_connect": "Google Keep is niet bereikbaar.",
+      "unknown": "Onverwachte fout, zie het logboek."
+    },
+    "abort": {
+      "already_configured": "Dit Google-account is al ingesteld.",
+      "reauth_successful": "Opnieuw aangemeld.",
+      "reconfigure_successful": "Token gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notizen Manager",
+        "description": "**Versie {version}** · {update_info}\n\nFeedback of wensen: {feedback}\n\n[Abonneren op YouTube]({youtube}) · [Steunen]({linktree})",
+        "data": {
+          "lists": "Lijsten als takenlijst",
+          "scan_interval": "Google Keep opvragen elke",
+          "new_items_top": "Nieuwe items bovenaan toevoegen",
+          "allow_users_check": "Afvinken in de kaart ook voor niet-beheerders (experimenteel)",
+          "create_list": "Nieuwe lijst in Google Keep aanmaken (experimenteel)"
+        },
+        "data_description": {
+          "scan_interval": "Wijzigingen uit Home Assistant gaan direct naar Google. Wijzigingen uit de app worden met deze tussenpoos opgehaald.",
+          "allow_users_check": "Alle andere wijzigingen in de kaart blijven voorbehouden aan beheerders.",
+          "create_list": "Voer een titel in om een lege lijst aan te maken. Die wordt automatisch gekozen. Laat leeg om niets aan te maken."
+        }
+      },
+      "mirrors": {
+        "title": "Koppelen aan een bestaande takenlijst (experimenteel)",
+        "description": "Optioneel: kies voor een lijst een bestaande takenlijst in Home Assistant, bijv. de boodschappenlijst. Beide worden dan in twee richtingen gesynchroniseerd (tekst en afgevinkt). De eerste synchronisatie vult alleen aan en verwijdert niets. Maak een veld leeg om de koppeling op te heffen."
+      }
+    },
+    "error": {
+      "create_failed": "De lijst kon niet worden aangemaakt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_items": {
+        "name": "Open items"
+      },
+      "last_sync": {
+        "name": "Laatste synchronisatie"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Google heeft de aanmelding geweigerd. Meld je opnieuw aan via Instellingen → Apparaten & diensten."
+    },
+    "write_failed": {
+      "message": "Wijziging kon niet naar Google Keep worden verzonden: {error}"
+    },
+    "no_entry": {
+      "message": "Geen ingesteld Notizen Manager-account gevonden."
+    }
+  },
+  "services": {
+    "sync_now": {
+      "name": "Nu synchroniseren",
+      "description": "Haalt direct de nieuwste stand uit Google Keep op en synchroniseert gekoppelde lijsten.",
+      "fields": {
+        "entry_id": {
+          "name": "Account",
+          "description": "Leeg = alle accounts."
+        }
+      }
+    },
+    "create_list": {
+      "name": "Lijst aanmaken",
+      "description": "Maakt een nieuwe, lege lijst in Google Keep aan en toont die als takenlijst (experimenteel).",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Naam van de nieuwe lijst."
+        },
+        "entry_id": {
+          "name": "Account",
+          "description": "Leeg = eerste account."
+        }
+      }
+    }
+  }
+}

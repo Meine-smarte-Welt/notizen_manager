@@ -1,0 +1,20 @@
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 8158ac6c98588bb4aae8c9ae7c6978f675bfcad4e64279ac6cca994c8f75c6e4
+sync_now:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: notizen_manager
+create_list:
+  fields:
+    title:
+      required: true
+      example: "Baumarkt"
+      selector:
+        text:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: notizen_manager
